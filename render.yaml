@@ -1,0 +1,55 @@
+# Render — LZAPr deployment
+# Deploy: Connect repo, Render will use this blueprint
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: lzap-api
+    runtime: docker
+    dockerfilePath: ./lzap-api/Dockerfile
+    dockerContext: ./lzap-api
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lzap-db
+          property: connectionString
+      - key: LNBITS_URL
+        sync: false
+      - key: LNBITS_ADMIN_KEY
+        sync: false
+      - key: LNBITS_BOLT_CARD_EXT_KEY
+        sync: false
+      - key: LNBITS_WEBHOOK_SECRET
+        sync: false
+      # Your API public URL (for webhooks) — e.g. https://lzap-api.onrender.com
+      - key: BASE_URL
+        sync: false
+      # Your web app URL (for CORS) — e.g. https://lzap-web.onrender.com
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: UID_ENCRYPTION_KEY
+        generateValue: true
+      - key: ADMIN_SETUP_TOKEN
+        sync: false
+
+  - type: web
+    name: lzap-web
+    runtime: docker
+    dockerfilePath: ./lzap-web/Dockerfile
+    dockerContext: ./lzap-web
+    envVars:
+      # Set to your lzap-api URL, e.g. https://lzap-api.onrender.com
+      - key: VITE_API_URL
+        sync: false
+
+databases:
+  - name: lzap-db
+    plan: free
+    databaseName: lzap
+    user: lzap

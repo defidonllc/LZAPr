@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── LZAPr Design Tokens ──────────────────────────────────────── */
+
+  /* Backgrounds */
+  --color-bg-deep:     #080A0F;
+  --color-bg-surface:  #0F1117;
+  --color-bg-elevated: #161B27;
+
+  /* Borders */
+  --color-border-subtle: #1E2535;
+  --color-border-glow:   #2A3650;
+
+  /* Brand — Bitcoin Orange */
+  --color-primary:      #F7931A;
+  --color-primary-dim:  rgba(247, 147, 26, 0.15);
+  --color-primary-glow: rgba(247, 147, 26, 0.08);
+
+  /* Secondary — Lightning Purple */
+  --color-secondary:     #8B5CF6;
+  --color-secondary-dim: rgba(139, 92, 246, 0.15);
+
+  /* Accent — Terminal Cyan */
+  --color-accent:     #22D3EE;
+  --color-accent-dim: rgba(34, 211, 238, 0.1);
+
+  /* Text */
+  --color-text-primary:   #F1F5F9;
+  --color-text-secondary: #64748B;
+  --color-text-muted:     #334155;
+
+  /* Status */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger:  #EF4444;
+
+  /* Fonts */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body:    "Inter", sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #080A0F;
+  color: #F1F5F9;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0F1117; }
+::-webkit-scrollbar-thumb { background: #1E2535; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2A3650; }
+
+/* Selection */
+::selection { background: rgba(247, 147, 26, 0.25); color: #F1F5F9; }
+
+/* Utility: Bitcoin Orange glow */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(247, 147, 26, 0.2), 0 0 40px rgba(247, 147, 26, 0.08);
+}
+
+/* Utility: Lightning Purple glow */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.2), 0 0 40px rgba(139, 92, 246, 0.08);
+}
+
+/* Glassmorphism panel */
+.glass {
+  background: rgba(15, 17, 23, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #1E2535;
+}
+
+/* Animated Lightning Network background grid */
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.03; }
+  50%       { opacity: 0.07; }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(247, 147, 26, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 147, 26, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: grid-pulse 4s ease-in-out infinite;
+}
+
+/* Mono number utility */
+.mono { font-family: "JetBrains Mono", monospace; }
+
+/* Transaction flash animation */
+@keyframes tx-flash {
+  0%   { border-left-color: #22D3EE; background: rgba(34, 211, 238, 0.05); }
+  100% { border-left-color: #1E2535; background: transparent; }
+}
+.tx-new { animation: tx-flash 1.5s ease-out forwards; }

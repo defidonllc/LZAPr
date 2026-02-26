@@ -1,0 +1,40 @@
+{
+  "name": "lzap-api",
+  "version": "1.0.0",
+  "description": "LZAPr Card — Admin API (Fastify + TypeScript + Drizzle)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "db:migrate": "drizzle-kit push --force",
+    "db:studio": "drizzle-kit studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.0",
+    "@fastify/jwt": "^9.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@fastify/sensible": "^6.0.0",
+    "@lightsparkdev/lightspark-sdk": "^1.9.16",
+    "bcryptjs": "^2.4.3",
+    "bolt11": "^1.4.1",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.44.0",
+    "fastify": "^5.0.0",
+    "jose": "^5.9.6",
+    "lnurl-pay": "^5.0.2",
+    "postgres": "^3.4.4",
+    "qrcode": "^1.5.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "drizzle-kit": "^0.30.0",
+    "pino-pretty": "^13.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
